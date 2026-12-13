@@ -62,5 +62,55 @@ int? ReadNumber() {
     }
     return null;
 }
+
+
+Console.Write("Имя: ");
+string name = Console.ReadLine()!;
+
+Console.Write("Класс (Warrior/Mage/Archer): ");
+HeroClass? heroClass = null;
+
+if (Enum.TryParse<HeroClass>(Console.ReadLine(), true, out HeroClass parsed) && Enum.IsDefined(parsed)) {
+    heroClass = parsed;
+} else {
+    Console.WriteLine("Такого класса нет");
+}
+
+Console.Write("Возраст: ");
+int? heroAge = ReadNumber();
+Console.Write("Победы: ");
+int? wins = ReadNumber();
+double? bonus = 1.5; // для проверки замените на null
+
+Console.WriteLine("=== Персонаж ===");
+Console.WriteLine($"Имя: {name}");
+Console.WriteLine($"Класс: {heroClass?.ToString() ?? "не выбран"}");
+Console.WriteLine($"Описание: {GetDescription(heroClass)}");
+Console.WriteLine($"Возраст: {heroAge?.ToString() ?? "не указан"}");
+Console.WriteLine($"Побед: {wins ?? 0}");
+
+if (bonus.HasValue) {
+    Console.WriteLine($"Бонус: {bonus.Value}");
+}
+
+// === Методы ===
+int? ReadNumber() {
+    if (int.TryParse(Console.ReadLine(), out int value)) {
+        return value;
+    }
+    return null;
+}
+
+string GetDescription(HeroClass? hero) {
+    switch (hero) {
+        case HeroClass.Warrior: return "Сражается в ближнем бою";
+        case HeroClass.Mage: return "Использует магию";
+        case HeroClass.Archer: return "Стреляет из лука";
+        default: return "Нет описания";
+    }
+}
+
+// === Enum ===
 enum Weather { Sunny, Cloudy, Rainy, Snowy }
 enum Difficulty { Easy, Normal, Hard }
+enum HeroClass { Warrior, Mage, Archer }
