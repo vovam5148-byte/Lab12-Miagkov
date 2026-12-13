@@ -110,7 +110,48 @@ string GetDescription(HeroClass? hero) {
     }
 }
 
-// === Enum ===
-enum Weather { Sunny, Cloudy, Rainy, Snowy }
-enum Difficulty { Easy, Normal, Hard }
-enum HeroClass { Warrior, Mage, Archer }
+// === Задание ★ ===
+Console.WriteLine(GetAdvice(TrafficLight.Red));
+Console.WriteLine(GetAdvice(TrafficLight.Yellow));
+Console.WriteLine(GetAdvice(TrafficLight.Green));
+
+// === Задание ★★ ===
+// Если числа нет, считаю его за 0, чтобы сумма всегда получалась.
+Console.WriteLine(Sum(5, 3));
+Console.WriteLine(Sum(5, null));
+Console.WriteLine(Sum(null, null));
+
+// === Задание ★★★ Магазин ===
+// Скидки может не быть, а оценки нет, пока товар никто не оценил.
+// Enum удобнее строки: в названии варианта нельзя незаметно опечататься.
+ProductType type = ProductType.Food;
+int? discount = null;
+double? rating = 4.8;
+
+Console.WriteLine($"Категория: {GetCategory(type)}");
+Console.WriteLine($"Скидка: {discount ?? 0}%");
+Console.WriteLine($"Оценка: {rating?.ToString() ?? "нет оценок"}");
+
+string GetAdvice(TrafficLight light) {
+    switch (light) {
+        case TrafficLight.Red: return "Стоп";
+        case TrafficLight.Yellow: return "Внимание";
+        case TrafficLight.Green: return "Можно идти";
+        default: return "Неизвестно";
+    }
+}
+
+int Sum(int? a, int? b) {
+    return (a ?? 0) + (b ?? 0);
+}
+
+string GetCategory(ProductType product) {
+    switch (product) {
+        case ProductType.Food: return "Продукты";
+        case ProductType.Toy: return "Игрушки";
+        default: return "Другое";
+    }
+}
+
+enum TrafficLight { Red, Yellow, Green }
+enum ProductType { Food, Toy, Other }
