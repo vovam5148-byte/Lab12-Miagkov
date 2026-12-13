@@ -80,7 +80,7 @@ Console.Write("Возраст: ");
 int? heroAge = ReadNumber();
 Console.Write("Победы: ");
 int? wins = ReadNumber();
-double? bonus = 1.5; // для проверки замените на null
+double? bonus = 1.5; 
 
 Console.WriteLine("=== Персонаж ===");
 Console.WriteLine($"Имя: {name}");
@@ -93,7 +93,6 @@ if (bonus.HasValue) {
     Console.WriteLine($"Бонус: {bonus.Value}");
 }
 
-// === Методы ===
 int? ReadNumber() {
     if (int.TryParse(Console.ReadLine(), out int value)) {
         return value;
@@ -116,14 +115,13 @@ Console.WriteLine(GetAdvice(TrafficLight.Yellow));
 Console.WriteLine(GetAdvice(TrafficLight.Green));
 
 // === Задание ★★ ===
-// Если числа нет, считаю его за 0, чтобы сумма всегда получалась.
+
 Console.WriteLine(Sum(5, 3));
 Console.WriteLine(Sum(5, null));
 Console.WriteLine(Sum(null, null));
 
 // === Задание ★★★ Магазин ===
-// Скидки может не быть, а оценки нет, пока товар никто не оценил.
-// Enum удобнее строки: в названии варианта нельзя незаметно опечататься.
+
 ProductType type = ProductType.Food;
 int? discount = null;
 double? rating = 4.8;
@@ -153,5 +151,9 @@ string GetCategory(ProductType product) {
     }
 }
 
+// === Enum ===
+enum Weather { Sunny, Cloudy, Rainy, Snowy }
+enum Difficulty { Easy, Normal, Hard }
+enum HeroClass { Warrior, Mage, Archer }
 enum TrafficLight { Red, Yellow, Green }
 enum ProductType { Food, Toy, Other }
